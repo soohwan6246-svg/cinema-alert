@@ -144,7 +144,7 @@ def check_lotte(notified):
         ]
 
         if target_id:
-            for pdate in play_dates[:10]:
+            for pdate in play_dates:
                 seq_data = post_lotte({
                     "MethodName": "GetPlaySequence",
                     "channelType": "HO",
@@ -207,7 +207,7 @@ def check_megabox(notified):
             play_dates = [(kst_now + timedelta(days=i)).strftime("%Y%m%d") for i in range(7)]
 
         if brch_no:
-            for de in play_dates[:10]:
+            for de in play_dates:
                 seq_data = post_megabox({"playDe": de, "brchNo1": brch_no, "movieNo1": ""})
                 pdate_fmt = f"{de[:4]}-{de[4:6]}-{de[6:8]}"
                 for it in seq_data.get("movieFormList", []):

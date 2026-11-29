@@ -18,7 +18,7 @@ STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "notified_
 KEYWORDS = ["둠스데이", "doomsday"]
 LOTTE_BRANCH_NAME = "월드타워"     # 예: "월드타워", "건대입구" (사용 안 하려면 "")
 MEGABOX_BRANCH_NAME = "코엑스"     # 예: "코엑스", "강남" (사용 안 하려면 "")
-SCREEN_FILTERS = []                # 비워두면 모든 상영관 감시 (예: ["돌비", "수퍼플렉스"])
+SCREEN_FILTERS = ["돌비", "dolby", "수퍼플렉스", "superplex"]  # 돌비 시네마 & 수퍼플렉스만 감시
 WATCH_GLOBAL_MOVIE_LIST = True     # 예매 영화 목록 최초 등록 시 즉시 알림
 
 

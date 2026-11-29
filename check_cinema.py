@@ -1,4 +1,5 @@
 import os
+import html
 import json
 import urllib.request
 import urllib.parse
@@ -17,7 +18,7 @@ STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "notified_
 # =========================================================================
 KEYWORDS = ["둠스데이", "doomsday"]
 LOTTE_BRANCH_NAME = "월드타워"     # 예: "월드타워", "건대입구" (사용 안 하려면 "")
-MEGABOX_BRANCH_NAME = "코엑스"     # 예: "코엑스", "강남" (사용 안 하려면 "")
+MEGABOX_BRANCH_NAME = "송도"       # 예: "송도", "코엑스", "강남" (사용 안 하려면 "")
 SCREEN_FILTERS = ["돌비", "dolby", "수퍼플렉스", "superplex"]  # 돌비 시네마 & 수퍼플렉스만 감시
 WATCH_GLOBAL_MOVIE_LIST = True     # 예매 영화 목록 최초 등록 시 즉시 알림
 
@@ -192,7 +193,8 @@ def check_megabox(notified):
     if MEGABOX_BRANCH_NAME:
         brch_no = None
         for b in data.get("areaBrchList", []):
-            if b.get("brchNm") == MEGABOX_BRANCH_NAME:
+            bname = html.unescape(b.get("brchNm", ""))
+            if bname == MEGABOX_BRANCH_NAME or MEGABOX_BRANCH_NAME in bname:
                 brch_no = str(b.get("brchNo"))
                 break
 
